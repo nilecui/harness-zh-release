@@ -1,0 +1,11 @@
+{
+  "name": "harness-zh",
+  "description": "Harness-ZH Marketplace · 简体中文 Agent Team & Skill Architect",
+  "plugins": [
+    {
+      "name": "harness-zh",
+      "source": ".",
+      "description": "Simplified Chinese meta-skill that designs multi-agent teams and the skills they use for any domain or project."
+    }
+  ]
+}

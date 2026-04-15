@@ -1,0 +1,62 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  markdown-lint:
+    name: Markdown Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install markdownlint-cli2
+        run: npm install -g markdownlint-cli2
+      - name: Run markdownlint
+        run: markdownlint-cli2 "**/*.md" "#node_modules"
+
+  no-korean-leak:
+    name: No Korean Leak (body must be Chinese)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan Korean characters in skill bodies
+        run: |
+          # Allow Korean only in SKILL.md frontmatter? This fork is fully Chinese,
+          # so any Korean character is considered a leak.
+          if grep -Pr '[\x{AC00}-\x{D7A3}]' skills/ docs/ --include='*.md' | grep -v '^Binary'; then
+            echo "::error::Found Korean characters in Chinese skill/doc files."
+            exit 1
+          fi
+          echo "OK: no Korean characters detected."
+
+  structure-check:
+    name: Structure Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure required files exist
+        run: |
+          set -e
+          test -f README.md
+          test -f LICENSE
+          test -f CHANGELOG.md
+          test -f CONTRIBUTING.md
+          test -f CODE_OF_CONDUCT.md
+          test -f .claude-plugin/plugin.json
+          test -f .claude-plugin/marketplace.json
+          test -f skills/harness-zh/SKILL.md
+          for f in agent-design-patterns orchestrator-template qa-agent-guide skill-testing-guide skill-writing-guide team-examples; do
+            test -f "skills/harness-zh/references/$f.md" || { echo "Missing references/$f.md"; exit 1; }
+          done
+          echo "Structure OK"
+      - name: Validate plugin.json
+        run: |
+          python3 -c "import json; json.load(open('.claude-plugin/plugin.json'))"
+          python3 -c "import json; json.load(open('.claude-plugin/marketplace.json'))"

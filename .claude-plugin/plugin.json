@@ -1,0 +1,23 @@
+{
+  "name": "harness-zh",
+  "description": "Agent Team & Skill Architect (Simplified Chinese). Meta-skill for Claude Code that designs domain-specific agent teams, defines specialized agents, and generates the skills they use. 面向 Claude Code 的简体中文元技能：为任意领域自动设计多智能体团队、定义专家智能体，并生成团队协作所需的技能。",
+  "version": "2.0.0",
+  "author": {
+    "name": "harness-zh maintainers",
+    "url": "https://github.com/<your-github-user>/harness-zh"
+  },
+  "homepage": "https://github.com/<your-github-user>/harness-zh",
+  "repository": "https://github.com/<your-github-user>/harness-zh",
+  "license": "Apache-2.0",
+  "keywords": [
+    "harness",
+    "harness-zh",
+    "agent-team",
+    "skill-architect",
+    "meta-skill",
+    "orchestration",
+    "claude-code",
+    "simplified-chinese",
+    "zh-hans"
+  ]
+}

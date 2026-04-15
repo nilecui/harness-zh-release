@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# 编辑器/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+*.bak
+*.log
+
+# 测试与评估产物
+evaluation/
+.eval_cache/
+
+# 本地 Claude Code 生成物（不提交到仓库）
+.claude/agents/
+.claude/skills/*/cache/
