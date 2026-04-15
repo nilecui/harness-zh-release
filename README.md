@@ -12,7 +12,7 @@
 
 # Harness-ZH · 智能体团队与技能架构师（简体中文版）
 
-**简体中文** | [English](#english)
+**简体中文** | [English](README_EN.md)
 
 一款面向 [Claude Code](https://claude.com/claude-code) 的**元技能（meta-skill）**：用一句话需求，就能为你的领域或项目**自动生成一支多智能体团队**，并一同产出团队所需的技能（skills）、编排协议与质量守护机制。
 
@@ -36,7 +36,7 @@
 
 ```shell
 # 1) 添加 marketplace
-/plugin marketplace add <your-github-user>/harness-zh
+/plugin marketplace add nilecui/harness-zh-release
 
 # 2) 安装插件
 /plugin install harness-zh@harness-zh
@@ -45,7 +45,7 @@
 ### 方式二：作为全局 Skill 安装
 
 ```shell
-git clone https://github.com/<your-github-user>/harness-zh.git
+git clone https://github.com/nilecui/harness-zh-release.git
 cp -r harness-zh/skills/harness-zh ~/.claude/skills/harness-zh
 ```
 
@@ -143,22 +143,3 @@ your-project/
 - 上游作者 [@revfactory](https://github.com/revfactory) 提供的原版元技能设计
 - Anthropic Claude Code 团队
 
----
-
-<a id="english"></a>
-
-## English
-
-Harness-ZH is a **Simplified Chinese, production-grade fork** of [`revfactory/harness`](https://github.com/revfactory/harness) — a meta-skill for [Claude Code](https://claude.com/claude-code) that auto-designs domain-specific agent teams and the skills they use.
-
-Compared to upstream, this fork adds:
-
-- **Temporal-consistency QA** — idempotency, concurrency, cache-invalidation, callback-ordering verification
-- **Adversarial test variants** — 4 perturbation classes to surface silent failures
-- **Tiered model policy** — opus-default with sonnet allowed for low-complexity structured tasks
-- **Broader triggers** — matches "organize agents", "multi-agent collaboration", etc. without the literal word "harness"
-- **Neutralized QA methodology** — domain-agnostic core + Web and data-pipeline example sections
-
-Install via `/plugin marketplace add <your-github-user>/harness-zh` then `/plugin install harness-zh@harness-zh`. See [`docs/USE_CASES.md`](docs/USE_CASES.md) for 8 ready-to-use scenarios.
-
-License: Apache-2.0.

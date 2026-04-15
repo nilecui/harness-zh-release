@@ -65,4 +65,4 @@
 
 本仓库上游：[revfactory/harness](https://github.com/revfactory/harness)，当前参照其 `v1.2.0`（2026-03 前后）。
 
-[2.0.0]: https://github.com/<your-github-user>/harness-zh/releases/tag/v2.0.0
+[2.0.0]: https://github.com/nilecui/harness-zh-release/releases/tag/v2.0.0

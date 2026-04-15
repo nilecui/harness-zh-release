@@ -4,7 +4,7 @@
 
 ```shell
 # 推荐：通过 Claude Code 插件市场
-/plugin marketplace add <your-github-user>/harness-zh
+/plugin marketplace add nilecui/harness-zh-release
 /plugin install harness-zh@harness-zh
 ```
 
